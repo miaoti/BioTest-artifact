@@ -1,0 +1,69 @@
+% Mutation-adequacy subsection.
+
+\subsection{Mutation Adequacy}
+\label{sec:mutation-adequacy}
+
+\paragraph{Setup.}
+Six $(\mathrm{SUT, format})$ pairs span four parser languages.
+Mutation engines are PIT~\citep{coles2016pit} for htsjdk,
+mutmut~\citep{mutmut2024} for vcfpy and biopython,
+cargo-mutants~\citep{cargomutants2024} for noodles, and a DIY
+mull-style \textsc{aor}/\textsc{ror}/\textsc{lor} operator
+set~\citep{denisov2018mull,just2014mutants} for seqan3. The kill
+predicate is a parse-success flip, canonical-JSON divergence,
+or crash-class flip, scored as
+$\mathit{killed}/\mathit{reachable}$~\citep{coles2016pit,papadakis2019mutation}
+identically between \biotest{} and each baseline. We run
+$n{=}10$ replicates on the four close-margin pairs (htsjdk/VCF,
+htsjdk/SAM, vcfpy/VCF, noodles/VCF) and $n{=}4$ on biopython and
+seqan3, where samples are deterministic. Baselines and \biotest{} share the Tier-1+2 spec-example seed
+foundation. \biotest{} additionally carries its Phase-D
+synthetic outputs and augmentation tier as part of its deployed
+pipeline. We report end-to-end deployed performance rather than
+a synthetic seed-only ablation.
+
+\input{sections/mutation_radar_figure.tex}
+
+\paragraph{Significance and per-pair results.}
+We compute exact two-sided Mann--Whitney $U$ by full enumeration
+of rank arrangements, Vargha--Delaney
+$\hat{A}_{12}$~\citep{vargha2000critique}, and Holm--Bonferroni
+correction at $k{=}4$. The deficit on htsjdk/VCF, htsjdk/SAM, and
+noodles/VCF ranges from $-0.35$\,pp (noodles) through
+$-2.47$\,pp (htsjdk/SAM) to $-4.19$\,pp (htsjdk/VCF), with
+$\hat{A}_{12} \in \{0.000, 0.111, 0.183\}$ in the ``large''
+magnitude band. All three clear family-wise $\alpha{=}0.05$ under
+Holm--Bonferroni (strongest signal htsjdk/VCF, Holm
+$p{=}4.0\times 10^{-5}$). On vcfpy/VCF the gap is $-0.05$\,pp inside both samples'
+standard deviations ($\hat{A}_{12}{\approx}0.5$), and we claim
+parity~\citep{arcuri2014statistical}. We do not claim ``match''
+on the three deficit pairs: Klees et al.~\cite{klees2018fuzz}
+report a $2$--$5{\times}$ advantage for coverage-guided fuzzers,
+and we measure how close grammar-driven generation comes under
+our design constraints.
+
+\paragraph{Outliers.}
+Two SUTs sit far from the close-margin band, in opposite
+directions, and the explanation in both cases is which inputs
+survive the parser's validator into the corpus.
+\textbf{Biopython.} A trail of $-32.5$\,pp vs Atheris under the
+matched-budget cap (262 of 523 mutants). Biopython's parser
+applies a strict structural validator but accepts byte-level
+variation within field values, so Atheris's coverage-guided
+byte mutator accumulates validator-passing files that trip rare
+error paths. Enabling the augmentation tier does not move the
+mean ($\hat{A}_{12}{=}0.50$). This is the pattern Klees et al.\
+and B\"ohme et al.~\cite{klees2018fuzz,boehme2020boosting}
+predict for byte-content-lenient parsers, and closing the gap
+requires per-SUT bytecode instrumentation outside our C2
+envelope.
+\textbf{Seqan3.} A lead of $+6.87$\,pp vs libFuzzer through
+corpus retention. The structural enumerator constructs inputs
+reaching distinct typed-exception classes (CIGAR-shape,
+tag-type, flag-bit boundaries) that libFuzzer's coverage-guided
+byte mutator discards as non-crashes, so mutations flipping one
+typed-exception class to another register as kills only against
+\biotest{}'s corpus~\citep{barr2015oracle}.
+
+Construct- and internal-validity threats are detailed in
+\S\ref{sec:threats}.

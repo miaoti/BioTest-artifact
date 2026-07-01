@@ -1,0 +1,119 @@
+{
+  "started_at": "2026-04-21T16:24:19Z",
+  "ended_at": "2026-04-21T16:24:33Z",
+  "timeout_s": 10.0,
+  "dry_run": false,
+  "dropped": [
+    {
+      "seed": "seeds/sam/real_world_htslib_c1_unknown.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/real_world_htslib_fieldarith.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/real_world_htslib_no_hdr_sq.bam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/real_world_htslib_realn01.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/real_world_htslib_realn01_exp.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/real_world_htslib_realn01_exp_a.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/real_world_htslib_realn01_exp_e.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/synthetic_gen2_5099f0fa.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "crash",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/synthetic_gen2_64dd9d89.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "parse_error",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/synthetic_gen2_c8055ad6.sam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "crash",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "crash"
+      }
+    },
+    {
+      "seed": "seeds/sam/real_world_htslib_colons.bam",
+      "format": "SAM",
+      "verdicts": {
+        "htsjdk": "crash",
+        "biopython": "crash",
+        "seqan3": "crash",
+        "pysam": "success"
+      },
+      "note": "Manual drop post-\u00a70.1: all three fuzz-targeted SAM SUTs reject via SAMException (SQ name chr1,chr3 fails regex). \u00a70.1 rule kept this seed because pysam/htslib is lenient and accepts it; for the fuzz bench the pysam tie-break is the wrong signal. See Chat 2 false+ triage in compares/results/bug_bench_chat2_draft/report.md."
+    }
+  ]
+}

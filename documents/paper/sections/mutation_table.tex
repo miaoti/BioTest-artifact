@@ -1,0 +1,46 @@
+% Standalone table -- included by mutation_score_section.tex.
+% Single-column layout. Citations inline. Std rendered inline at
+% \tiny (one step smaller than the table's \scriptsize cell font).
+% Bolded mean marks column-best. Per-pair engine + replicate
+% metadata in the trailing footnote.
+
+\begin{table}[!htbp]
+\centering
+\caption{Mutation adequacy mean $\pm$ std (\%) across the six
+$(\mathrm{SUT, format})$ pairs. ``---'' indicates the tool is
+not language-applicable.}
+\label{tab:mutation-headline}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l c c c c c c}
+\toprule
+& \multicolumn{3}{c}{\textbf{VCF}} & \multicolumn{3}{c}{\textbf{SAM}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+Tool & htsjdk & vcfpy & noodles & htsjdk & biopy$^{\dagger}$ & seqan3 \\
+\midrule
+\biotest{} (ours)                 & $32.4$\,{\tiny$\pm0.7$} & $87.3$\,{\tiny$\pm0.3$} & $8.4$\,{\tiny$\pm0.1$}  & $21.1$\,{\tiny$\pm1.4$} & $25.5$\,{\tiny$\pm0.8$} & $\mathbf{97.4}$\,{\tiny$\pm0.0$} \\
+Jazzer~\citep{jazzer2024}         & $36.6$\,{\tiny$\pm1.3$} & ---                     & ---                     & $23.6$\,{\tiny$\pm1.2$} & ---                     & ---                     \\
+Atheris~\citep{atheris2023}       & ---                     & $87.4$\,{\tiny$\pm1.8$} & ---                     & ---                     & $58.0$\,{\tiny$\pm0.4$} & ---                     \\
+cargo-fuzz~\citep{cargofuzz2024}  & ---                     & ---                     & $8.7$\,{\tiny$\pm1.9$}  & ---                     & ---                     & ---                     \\
+libFuzzer~\citep{libfuzzer2024}   & ---                     & ---                     & ---                     & ---                     & ---                     & $90.6$\,{\tiny$\pm0.0$} \\
+AFL++~\citep{fioraldi2020aflpp}   & ---                     & ---                     & ---                     & ---                     & ---                     & $73.2$\,{\tiny$\pm3.6$} \\
+Pure-Random                       & $0.0$\,{\tiny$\pm0.0$}  & $0.9$\,{\tiny$\pm0.1$}  & $0.0$\,{\tiny$\pm0.0$}  & $1.2$\,{\tiny$\pm0.1$}  & $0.2$\,{\tiny$\pm0.5$}  & $7.2$\,{\tiny$\pm0.6$}  \\
+\bottomrule
+\end{tabular}}
+\\[0.1em]
+{\scriptsize
+\textbf{Engines.} htsjdk: PIT;
+vcfpy: mutmut;
+noodles: cargo-mutants;
+biopython: mutmut-AST;
+seqan3: DIY mull-style.
+\textbf{Replicates ($n_{\text{biotest}}$/$n_{\text{baseline}}$):}
+htsjdk/VCF $10/10$; vcfpy $10/6$; noodles $10/9$; htsjdk/SAM
+$10/6$; biopython $4/4$; seqan3 $4/3$ for libFuzzer and $4/4$
+for AFL++.
+$^{\dagger}$~biopython matched-budget caps both \biotest{} and
+Atheris at the first 262 of 523 generated mutants;
+full-population \biotest{} score: $25.8\,${\tiny$\pm 0.0$}\%.
+Numbers shown to one decimal; full precision is in the artefact.}
+\end{table}

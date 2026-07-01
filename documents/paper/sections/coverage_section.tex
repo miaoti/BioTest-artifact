@@ -1,0 +1,37 @@
+% Code-coverage subsection.
+
+\subsection{Code Coverage}
+\label{sec:coverage}
+
+\input{sections/coverage_table.tex}
+
+\paragraph{Setup.}
+We measure line coverage on six $(\mathrm{SUT, format})$ pairs,
+scoped by the same target-class filter as the
+mutation-adequacy metric of \S\ref{sec:mutation-adequacy}, so
+coverage and mutation are graded on the same SUT surface. Line coverage (the fraction of source
+lines in each parser executed at least once during a tool's
+campaign) is collected by each language's standard coverage
+instrumentation (specific backends are listed in
+\S\ref{sec:implementation}). We report final-attainment line
+coverage, the end-of-campaign value each tool reaches inside its
+scope, because \biotest's Phase-D feedback loop
+(Figure~\ref{fig:architecture}) terminates on its own stop-criteria
+rather than at a fixed wall-clock tick. Within each row of
+Table~\ref{tab:coverage-headline} the scope filter and
+instrumentation backend are identical across columns. Line
+percentages are directly comparable as final attainment.
+
+\paragraph{Take-away.}
+\biotest{} leads on five of six SUTs and trails libFuzzer by
+$4.75$\,pp on seqan3/SAM. The split has a concrete structural
+explanation. The five leading parsers expose declarative
+validators (\texttt{INFO}, \texttt{FORMAT}, contig declarations
+on VCF; CIGAR-shape, tag-type, and flag-bit checks on the SAM
+parsers) that \biotest{}'s spec-grounded generator exercises
+preferentially because each is named in the spec and retrieved
+by LLM mining. Only seqan3/SAM retains the pattern Klees et al.\
+and B\"ohme et al.~\cite{klees2018fuzz,boehme2020boosting}
+report on byte-content-lenient parsers, where coverage-guided
+byte mutators accumulate inputs reaching rare control-flow paths
+more efficiently than spec-driven enumeration.
